@@ -1,135 +1,44 @@
-# KHop
+[![KHop — Ton métier. Tes règles. Hop, c’est déployé.](images/khop.svg)](https://kelyanholmiere.fr/khop/demo/)
 
-**Ton métier. Tes règles. Hop, c’est déployé.**
+# KHop · Héberge tes sites sur ton propre serveur
 
-KHop est une plateforme d’hébergement autonome pour Linux. Un seul programme remplace nginx ou Caddy, et reprend l’essentiel de Coolify, Cloudflare Pages et Supabase.
+KHop réunit un serveur web écrit en Rust et un tableau de bord pour Linux. Tu peux y publier un site, faire valider une modification par ton client et revenir à la version précédente depuis ton téléphone. L’interface est disponible en français et en anglais.
 
-Depuis un même dashboard, tu publies une version, la fais approuver par un client, gères les accès et retrouves une sauvegarde.
+**[Essayer la démo sans compte →](https://kelyanholmiere.fr/khop/demo/)** · [Visite guidée](VISITE.md) · [Architecture et performances](TECHNIQUE.md) · [Fiche PDF](https://kelyanholmiere.fr/khop/KHop-presentation.pdf)
 
-## Site officiel
+## Ta cliente change ses horaires pour les fêtes
 
-🌐 **[kelyanholmiere.fr/khop](https://kelyanholmiere.fr/khop)**
+La boulangerie Morel te demande de modifier sa page d’accueil. Tu déposes ton dossier dans KHop. Les visiteurs voient toujours la **version 11**. Ta cliente reçoit un lien pour vérifier la **version 12** sans avoir accès à ton serveur.
 
-![Accueil](images/accueil.png)
+[![Dans la démo, la version 11 est en ligne et la version 12 est prête à être relue. Ouvrir la boulangerie Morel.](images/demo-accord.png)](https://kelyanholmiere.fr/khop/demo/#/sites/boulangerie-morel.example)
 
----
+**Et si tu modifies la page après l’avoir envoyée ?** Un lien de préproduction suit tes corrections. Une demande d’accord reste attachée à la version présentée. Tu sais donc exactement ce que ta cliente a relu.
 
-## Fonctionnalités présentes
+[Essaie de publier, de bloquer un secret et de revenir en arrière →](VISITE.md)
 
-### 1. Publier un site et revenir en arrière
-- Création de sites avec domaines et alias
-- Envoi de dossiers ou d’archives ZIP (navigateur ou terminal)
-- Déploiement différentiel : seuls les nouveaux fichiers sont envoyés
-- Versions immuables et retour à n’importe quelle version antérieure
-- Détection automatique de secrets (mots de passe, clés) avant publication
-- Quotas et gestion de l’espace
+## Ce que tu peux gérer avec KHop
 
-![Page d'un site](images/site.png)
+| Ton besoin | Ce que tu peux faire |
+| --- | --- |
+| Publier un site | Dépose un dossier ou un ZIP. KHop envoie uniquement les fichiers manquants et conserve les versions précédentes. |
+| Travailler en agence | Regroupe les sites de tes clients et choisis qui peut consulter, publier ou administrer chacun d’eux. |
+| Héberger une application | Fais tourner une application isolée ou dirige les requêtes vers un service existant. Consulte ses journaux et ses données SQLite. |
+| Gérer plusieurs serveurs | Choisis les machines qui reçoivent une version. Repère celle qui a pris du retard et relance sa copie. |
+| Réagir à un incident | Reçois une alerte par e-mail, vérifie le journal des actions et restaure le code ou les données selon le problème. |
+| Automatiser les publications | Utilise le terminal ou l’API HTTP avec un jeton limité aux sites concernés. |
 
-### 2. Faire valider une version et la livrer
-- Préproduction (le public continue de voir l’ancienne version)
-- Liens privés pour validation client
-- Publication exacte de la version validée
-- Export ZIP (site + données + descriptif)
+[Découvrir le tableau de bord](https://kelyanholmiere.fr/khop/docs/dashboard.html) · [Explorer les sauvegardes](https://kelyanholmiere.fr/khop/demo/#/sauvegardes) · [Consulter le journal](https://kelyanholmiere.fr/khop/demo/#/journal)
 
-![Préproduction](images/preproduction.png)
+## Où en est le projet ?
 
-### 3. Servir les pages et reprendre nginx
-- HTTPS automatique (Let’s Encrypt) + certificats manuels
-- HTTP/1.1 et HTTP/2, Brotli et gzip
-- Règles par chemin (redirections, reverse proxy, fichiers)
-- Relais vers des programmes locaux (WebSocket, streaming)
-- Analyse et migration depuis nginx
-- Limitation de débit et protection contre l’affluence
+**Disponible dans KHop** — Hébergement HTTPS, versions, préproduction, applications, gestion des accès, coffre chiffré, sauvegardes, alertes et copie entre serveurs. [Voir les conditions et les limites techniques](TECHNIQUE.md).
 
-### 4. Construire et exploiter une application
-- Support Node.js, Next.js, PHP, Laravel, Python et Dockerfile
-- Construction isolée avec Podman (sans privilèges, sans réseau pendant le build)
-- Conteneurs isolés avec limites de mémoire et de processus
-- Variables d’environnement secrètes
-- Stockage persistant `/data`
-- Journaux et redémarrage automatique
+**En développement** — Le compteur de visites existe sous forme de composant Rust. Son intégration au tableau de bord reste à faire. KHop Business explore les règles métier sur des exemples de [stock en boulangerie](https://kelyanholmiere.fr/khop/developpeurs/boulangerie.html), de réservation au salon et de devis en imprimerie.
 
-![Application](images/app.png)
-
-### 5. Consulter et modifier les données SQLite
-- Découverte automatique des bases dans `/data`
-- Consultation, ajout, modification et suppression de lignes
-- Accès séparé pour la production et la préproduction
-
-### 6. Donner à chacun les bons accès
-- Comptes avec droits par site (Voir, Proposer, Publier, Gérer, Admin)
-- Passkeys et codes à six chiffres
-- Jetons API limités (par site et par droits)
-- Invitations et révocation
-
-![Connexion](images/connexion.png)
-
-### 7. Gérer plusieurs serveurs
-- Serveur principal et serveurs secondaires
-- Synchronisation des versions avant publication
-- Conservation de la dernière version en cas d’indisponibilité
-- Chaque machine garde son propre dashboard
-
-### 8. Protéger les données et restaurer
-- Coffre chiffré LUKS2
-- Sauvegardes chiffrées et dédupliquées (disque, S3, SSH)
-- Sauvegarde plus fréquente des données d’application
-- Restauration sélective (code ou données)
-- Feuille de secours pour remonter un serveur vide
-
-![Sauvegardes](images/sauvegardes.png)
-
-### 9. Surveiller les incidents
-- Journal d’administration scellé
-- Alertes SMTP (certificats, secrets, sauvegardes, disponibilité…)
-- Vérification de la disponibilité des sites
-- Journaux des applications
-
-### 10. Installer, mettre à jour et automatiser
-- Installation native Linux ou en conteneur
-- Mises à jour signées
-- Dashboard responsive (ordinateur et mobile)
-- Français et anglais
-- API HTTP complète (112 opérations) + OpenAPI
-- Interface terminal
-
-### 11. Compter les visites
-- Compteur optionnel (pages, fichiers, robots)
-- Rapports texte et CSV
-- Possibilité de ne pas enregistrer les IP
+**Envisagé** — Répartition automatique du trafic, prise en charge de PostgreSQL et MySQL, espace client dédié, rapports périodiques et transfert direct entre installations. Aucune date de sortie annoncée.
 
 ---
 
-## Ce qui est prévu
+KHop est un projet propriétaire en développement. La démo publique simule les opérations dans ton navigateur. Ce dépôt présente le projet. Le code source et l’installation publique restent privés.
 
-- Répartition automatique du trafic
-- Support PostgreSQL et MySQL
-- Espace client dédié
-- Transfert direct entre installations KHop
-- Statistiques et rapports périodiques
-- Ouverture du coffre par clé USB ou autre serveur
-- **Moteur métier** (règles compilées, stocks, réservations, transactions, webhooks fiables) — encore au stade de prototype / idée
-
----
-
-## Pour qui ?
-
-- Développeurs qui veulent garder le contrôle de leur infrastructure
-- Agences web qui gèrent plusieurs clients et plusieurs serveurs
-- Ceux qui cherchent une alternative moderne et légère à Coolify ou à un stack nginx + scripts
-
-## État du projet
-
-KHop est en développement actif.  
-Le cœur (hébergement, HTTPS, versions, préproduction, coffre, applications, dashboard, API) est avancé.  
-Certaines fonctionnalités (multi-serveurs en conditions réelles, bases PostgreSQL/MySQL, moteur métier) restent à éprouver ou à développer.
-
-## Liens
-
-- Site : [kelyanholmiere.fr/khop](https://kelyanholmiere.fr/khop)
-- Documentation complète : disponible sur le site
-
----
-
-*Projet privé – Tous droits réservés.*
+[Site officiel](https://kelyanholmiere.fr/khop/) · [Espace développeurs](https://kelyanholmiere.fr/khop/developpeurs/) · [Contact](mailto:admin@kelyanholmiere.fr) · [Mentions légales](https://kelyanholmiere.fr/khop/mentions-legales.html)
