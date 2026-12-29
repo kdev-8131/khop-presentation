@@ -2,15 +2,13 @@
 
 **Ton métier. Tes règles. Hop, c’est déployé.**
 
-![KHop](images/hero.jpg)
-
 KHop est une plateforme d’hébergement autonome pour Linux, conçue pour remplacer nginx/Caddy, un outil de déploiement et une partie des fonctionnalités de Coolify, Cloudflare Pages ou Supabase.
 
 ## Site officiel
 
 🌐 **[kelyanholmiere.fr/khop](https://kelyanholmiere.fr/khop)**
 
-![Dashboard](images/dashboard.jpg)
+![Accueil](images/accueil.png)
 
 ## Fonctionnalités
 
@@ -21,6 +19,8 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 - Redirections et règles par chemin
 - Migration depuis nginx
 
+![Page d'un site](images/site.png)
+
 ### Déploiement
 - Déploiement par empreintes (seuls les nouveaux fichiers sont envoyés)
 - Versions immuables et retour à une version antérieure
@@ -28,10 +28,9 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 - Export ZIP
 - Recherche automatique de mots de passe, clés ou secrets avant publication
 
+![Préproduction](images/preproduction.png)
+
 ### Sécurité
-
-![Sécurité](images/security.jpg)
-
 - Coffre chiffré sur disque (LUKS2), ouvert par une clé
 - Sauvegardes chiffrées et dédupliquées (disque, S3 ou SSH)
 - Comptes, passkeys, codes à six chiffres
@@ -39,6 +38,8 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 - Journal d’administration scellé
 - Alertes SMTP
 - Surveillance des certificats, des sauvegardes et de la disponibilité
+
+![Sauvegardes](images/sauvegardes.png)
 
 ### Applications
 - Construction et exécution d’applications dans des conteneurs Podman isolés
@@ -48,11 +49,15 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 - Surveillance et redémarrage automatique
 - Consultation et modification de bases SQLite depuis le dashboard ou l’API
 
+![Application](images/app.png)
+
 ### Interface et API
 - Dashboard web multilingue (français / anglais)
 - API HTTP complète
 - Interface terminal
 - OpenAPI
+
+![Connexion](images/connexion.png)
 
 ### Multi-serveurs
 - Gestion centralisée de plusieurs serveurs
