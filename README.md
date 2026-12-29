@@ -8,17 +8,54 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 
 🌐 **[kelyanholmiere.fr/khop](https://kelyanholmiere.fr/khop)**
 
-## Ce que KHop permet
+## Fonctionnalités
 
-- Hébergement de sites statiques en HTTP/2 avec certificats HTTPS automatiques
-- Déploiement différentiel (seuls les nouveaux fichiers sont envoyés)
-- Préproduction et liens privés pour validation client
-- Détection automatique de secrets avant publication
-- Coffre chiffré (LUKS2) et sauvegardes chiffrées
-- Applications isolées avec Podman (Node, Next.js, PHP, Laravel, Python, Dockerfile)
-- Dashboard multilingue (français / anglais)
-- Gestion multi-serveurs
-- Journal d’audit scellé
+### Hébergement et serveur web
+- Hébergement de sites statiques en HTTP/2
+- Certificats HTTPS automatiques via Let’s Encrypt
+- Reverse proxy et relais vers des applications locales
+- Redirections et règles par chemin
+- Migration depuis nginx
+
+### Déploiement
+- Déploiement par empreintes (seuls les nouveaux fichiers sont envoyés)
+- Versions immuables et retour à une version antérieure
+- Préproduction avec liens privés pour validation client
+- Export ZIP
+- Recherche automatique de mots de passe, clés ou secrets avant publication
+
+### Sécurité
+- Coffre chiffré sur disque (LUKS2), ouvert par une clé
+- Sauvegardes chiffrées et dédupliquées (disque, S3 ou SSH)
+- Comptes, passkeys, codes à six chiffres
+- Jetons API avec droits configurables par site
+- Journal d’administration scellé
+- Alertes SMTP
+- Surveillance des certificats, des sauvegardes et de la disponibilité
+
+### Applications
+- Construction et exécution d’applications dans des conteneurs Podman isolés
+- Support Node.js, Next.js, PHP, Laravel, Python et Dockerfile
+- Stockage persistant `/data`
+- Limites de mémoire et de processus
+- Surveillance et redémarrage automatique
+- Consultation et modification de bases SQLite depuis le dashboard ou l’API
+
+### Interface et API
+- Dashboard web multilingue (français / anglais)
+- API HTTP complète
+- Interface terminal
+- OpenAPI
+
+### Multi-serveurs
+- Gestion centralisée de plusieurs serveurs
+- Synchronisation des versions
+- Conservation de la dernière version si une machine est indisponible
+
+### Autres
+- Comptage optionnel des visites
+- Rapports CSV / texte
+- Rapports de performances
 
 ## Pour qui ?
 
@@ -29,8 +66,8 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 ## État du projet
 
 KHop est en développement actif.  
-Le cœur (hébergement, HTTPS, versions, préproduction, coffre, applications) est avancé.  
-Certaines fonctionnalités (multi-serveurs en conditions réelles, bases PostgreSQL/MySQL, moteur métier) sont encore en cours.
+Le cœur (hébergement, HTTPS, versions, préproduction, coffre, applications, dashboard) est avancé.  
+Certaines fonctionnalités (multi-serveurs en conditions réelles, bases PostgreSQL/MySQL, moteur métier) sont encore en cours ou à éprouver.
 
 ## Liens
 
