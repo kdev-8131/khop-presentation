@@ -2,7 +2,9 @@
 
 **Ton métier. Tes règles. Hop, c’est déployé.**
 
-KHop est une plateforme d’hébergement autonome pour Linux, conçue pour remplacer nginx/Caddy, un outil de déploiement et une partie des fonctionnalités de Coolify, Cloudflare Pages ou Supabase.
+KHop est une plateforme d’hébergement autonome pour Linux. Un seul programme remplace nginx ou Caddy, et reprend l’essentiel de Coolify, Cloudflare Pages et Supabase.
+
+Depuis un même dashboard, tu publies une version, la fais approuver par un client, gères les accès et retrouves une sauvegarde.
 
 ## Site officiel
 
@@ -10,64 +12,106 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 
 ![Accueil](images/accueil.png)
 
-## Fonctionnalités
+---
 
-### Hébergement et serveur web
-- Hébergement de sites statiques en HTTP/2
-- Certificats HTTPS automatiques via Let’s Encrypt
-- Reverse proxy et relais vers des applications locales
-- Redirections et règles par chemin
-- Migration depuis nginx
+## Fonctionnalités présentes
+
+### 1. Publier un site et revenir en arrière
+- Création de sites avec domaines et alias
+- Envoi de dossiers ou d’archives ZIP (navigateur ou terminal)
+- Déploiement différentiel : seuls les nouveaux fichiers sont envoyés
+- Versions immuables et retour à n’importe quelle version antérieure
+- Détection automatique de secrets (mots de passe, clés) avant publication
+- Quotas et gestion de l’espace
 
 ![Page d'un site](images/site.png)
 
-### Déploiement
-- Déploiement par empreintes (seuls les nouveaux fichiers sont envoyés)
-- Versions immuables et retour à une version antérieure
-- Préproduction avec liens privés pour validation client
-- Export ZIP
-- Recherche automatique de mots de passe, clés ou secrets avant publication
+### 2. Faire valider une version et la livrer
+- Préproduction (le public continue de voir l’ancienne version)
+- Liens privés pour validation client
+- Publication exacte de la version validée
+- Export ZIP (site + données + descriptif)
 
 ![Préproduction](images/preproduction.png)
 
-### Sécurité
-- Coffre chiffré sur disque (LUKS2), ouvert par une clé
-- Sauvegardes chiffrées et dédupliquées (disque, S3 ou SSH)
-- Comptes, passkeys, codes à six chiffres
-- Jetons API avec droits configurables par site
-- Journal d’administration scellé
-- Alertes SMTP
-- Surveillance des certificats, des sauvegardes et de la disponibilité
+### 3. Servir les pages et reprendre nginx
+- HTTPS automatique (Let’s Encrypt) + certificats manuels
+- HTTP/1.1 et HTTP/2, Brotli et gzip
+- Règles par chemin (redirections, reverse proxy, fichiers)
+- Relais vers des programmes locaux (WebSocket, streaming)
+- Analyse et migration depuis nginx
+- Limitation de débit et protection contre l’affluence
 
-![Sauvegardes](images/sauvegardes.png)
-
-### Applications
-- Construction et exécution d’applications dans des conteneurs Podman isolés
+### 4. Construire et exploiter une application
 - Support Node.js, Next.js, PHP, Laravel, Python et Dockerfile
+- Construction isolée avec Podman (sans privilèges, sans réseau pendant le build)
+- Conteneurs isolés avec limites de mémoire et de processus
+- Variables d’environnement secrètes
 - Stockage persistant `/data`
-- Limites de mémoire et de processus
-- Surveillance et redémarrage automatique
-- Consultation et modification de bases SQLite depuis le dashboard ou l’API
+- Journaux et redémarrage automatique
 
 ![Application](images/app.png)
 
-### Interface et API
-- Dashboard web multilingue (français / anglais)
-- API HTTP complète
-- Interface terminal
-- OpenAPI
+### 5. Consulter et modifier les données SQLite
+- Découverte automatique des bases dans `/data`
+- Consultation, ajout, modification et suppression de lignes
+- Accès séparé pour la production et la préproduction
+
+### 6. Donner à chacun les bons accès
+- Comptes avec droits par site (Voir, Proposer, Publier, Gérer, Admin)
+- Passkeys et codes à six chiffres
+- Jetons API limités (par site et par droits)
+- Invitations et révocation
 
 ![Connexion](images/connexion.png)
 
-### Multi-serveurs
-- Gestion centralisée de plusieurs serveurs
-- Synchronisation des versions
-- Conservation de la dernière version si une machine est indisponible
+### 7. Gérer plusieurs serveurs
+- Serveur principal et serveurs secondaires
+- Synchronisation des versions avant publication
+- Conservation de la dernière version en cas d’indisponibilité
+- Chaque machine garde son propre dashboard
 
-### Autres
-- Comptage optionnel des visites
-- Rapports CSV / texte
-- Rapports de performances
+### 8. Protéger les données et restaurer
+- Coffre chiffré LUKS2
+- Sauvegardes chiffrées et dédupliquées (disque, S3, SSH)
+- Sauvegarde plus fréquente des données d’application
+- Restauration sélective (code ou données)
+- Feuille de secours pour remonter un serveur vide
+
+![Sauvegardes](images/sauvegardes.png)
+
+### 9. Surveiller les incidents
+- Journal d’administration scellé
+- Alertes SMTP (certificats, secrets, sauvegardes, disponibilité…)
+- Vérification de la disponibilité des sites
+- Journaux des applications
+
+### 10. Installer, mettre à jour et automatiser
+- Installation native Linux ou en conteneur
+- Mises à jour signées
+- Dashboard responsive (ordinateur et mobile)
+- Français et anglais
+- API HTTP complète (112 opérations) + OpenAPI
+- Interface terminal
+
+### 11. Compter les visites
+- Compteur optionnel (pages, fichiers, robots)
+- Rapports texte et CSV
+- Possibilité de ne pas enregistrer les IP
+
+---
+
+## Ce qui est prévu
+
+- Répartition automatique du trafic
+- Support PostgreSQL et MySQL
+- Espace client dédié
+- Transfert direct entre installations KHop
+- Statistiques et rapports périodiques
+- Ouverture du coffre par clé USB ou autre serveur
+- **Moteur métier** (règles compilées, stocks, réservations, transactions, webhooks fiables) — encore au stade de prototype / idée
+
+---
 
 ## Pour qui ?
 
@@ -78,13 +122,13 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 ## État du projet
 
 KHop est en développement actif.  
-Le cœur (hébergement, HTTPS, versions, préproduction, coffre, applications, dashboard) est avancé.  
-Certaines fonctionnalités (multi-serveurs en conditions réelles, bases PostgreSQL/MySQL, moteur métier) sont encore en cours ou à éprouver.
+Le cœur (hébergement, HTTPS, versions, préproduction, coffre, applications, dashboard, API) est avancé.  
+Certaines fonctionnalités (multi-serveurs en conditions réelles, bases PostgreSQL/MySQL, moteur métier) restent à éprouver ou à développer.
 
 ## Liens
 
 - Site : [kelyanholmiere.fr/khop](https://kelyanholmiere.fr/khop)
-- Documentation : disponible sur le site
+- Documentation complète : disponible sur le site
 
 ---
 
