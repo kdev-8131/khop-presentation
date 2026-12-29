@@ -2,11 +2,15 @@
 
 **Ton métier. Tes règles. Hop, c’est déployé.**
 
+![KHop](images/hero.jpg)
+
 KHop est une plateforme d’hébergement autonome pour Linux, conçue pour remplacer nginx/Caddy, un outil de déploiement et une partie des fonctionnalités de Coolify, Cloudflare Pages ou Supabase.
 
 ## Site officiel
 
 🌐 **[kelyanholmiere.fr/khop](https://kelyanholmiere.fr/khop)**
+
+![Dashboard](images/dashboard.jpg)
 
 ## Fonctionnalités
 
@@ -25,6 +29,9 @@ KHop est une plateforme d’hébergement autonome pour Linux, conçue pour rempl
 - Recherche automatique de mots de passe, clés ou secrets avant publication
 
 ### Sécurité
+
+![Sécurité](images/security.jpg)
+
 - Coffre chiffré sur disque (LUKS2), ouvert par une clé
 - Sauvegardes chiffrées et dédupliquées (disque, S3 ou SSH)
 - Comptes, passkeys, codes à six chiffres
